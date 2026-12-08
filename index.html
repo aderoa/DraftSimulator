@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026 NBA Draft Simulator · HoopsMatic</title>
+<title>2027 NBA Draft Simulator · HoopsMatic</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -1394,7 +1394,7 @@
 <div class="container">
 
   <header>
-    <h1 class="page-title-link" onclick="restartSimulation()" title="Click to start over">2026 NBA Draft Simulator</h1>
+    <h1 class="page-title-link" onclick="restartSimulation()" title="Click to start over">2027 NBA Draft Simulator</h1>
     <p class="subtitle">Draft board and shareable mock drafts.</p>
   </header>
 
@@ -1410,7 +1410,7 @@
   <!-- ─── INTRO SCREEN ─── -->
   <div id="intro-screen" class="intro-screen" style="display:none">
     <div class="intro-box">
-      <h2 class="intro-title">2026 NBA Draft Simulator</h2>
+      <h2 class="intro-title">2027 NBA Draft Simulator</h2>
       <p class="intro-sub">Pick a team to control.</p>
 
       <div class="intro-teams-wrap">
@@ -2357,7 +2357,7 @@ function startTvLottery() {
   if (!results) { alert('Not enough lottery teams loaded.'); return; }
   _tvState = { results, currentReveal: 14, paused: false };
   document.getElementById('active-lottery').style.display = '';
-  document.getElementById('active-lottery-title').textContent = '📺 2026 NBA Draft Lottery — Live Broadcast';
+  document.getElementById('active-lottery-title').textContent = '📺 2027 NBA Draft Lottery — Live Broadcast';
   document.getElementById('lottery-grid').style.display = 'none';
   renderTvLottery();
   // Auto-reveal with 700ms intervals, pause before top 4
@@ -3238,7 +3238,7 @@ async function downloadRecapImage() {
   `;
   brandHeader.innerHTML = `
     <div>
-      <div style="font-size:1.3rem;font-weight:800;color:#1a1a2e;letter-spacing:-0.01em">2026 NBA Draft Simulator</div>
+      <div style="font-size:1.3rem;font-weight:800;color:#1a1a2e;letter-spacing:-0.01em">2027 NBA Draft Simulator</div>
       <div style="font-size:0.78rem;color:#6b7280;margin-top:2px">Your mock draft recap</div>
     </div>
     <div style="font-size:0.7rem;color:#9ca3af;font-family:'JetBrains Mono',monospace">hoopsmatic.com/draft-simulator</div>
@@ -3383,7 +3383,7 @@ function downloadImageBlob() {
   const url = URL.createObjectURL(_imageBlob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `2026-draft-${STATE.userTeam || 'full-sim'}-${Date.now()}.png`;
+  a.download = `2027-draft-${STATE.userTeam || 'full-sim'}-${Date.now()}.png`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
