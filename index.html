@@ -1388,6 +1388,23 @@
   }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+/* "What next" block: Trade Machine link + 3 HoopsMatic games (list from /hoopsmatic-games.js). */
+.hm-next{max-width:720px;margin:24px auto;padding:16px;border:1px solid var(--border,#e5e5e5);border-radius:12px;background:var(--surface,#fff);color:var(--text,#1c1917);box-sizing:border-box;overflow-wrap:break-word}
+.hm-next *{box-sizing:border-box}
+.hm-next p{margin:0 0 12px;font-size:15px;line-height:1.45}
+.hm-next .hm-next-main{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border-radius:10px;background:var(--accent-hover,#c2410c);color:#fff;font-size:16px;font-weight:700;text-align:center;text-decoration:none}
+.hm-next .hm-next-main:hover{filter:brightness(.92)}
+.hm-next .hm-next-main:focus-visible,.hm-next-games a:focus-visible{outline:3px solid var(--accent-hover,#c2410c);outline-offset:2px}
+.hm-next-games{margin-top:18px}
+.hm-next-games[hidden]{display:none}
+.hm-next-games p{margin-bottom:8px;color:var(--muted,#57534e)}
+.hm-next-games ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hm-next-games a{display:block;min-height:44px;padding:10px 12px;border:1px solid var(--border,#e5e5e5);border-radius:10px;color:inherit;text-decoration:none}
+.hm-next-games a:hover{border-color:var(--accent-hover,#c2410c)}
+.hm-next-games b{display:block;font-size:15px}
+.hm-next-games span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--muted,#57534e)}
+</style>
 </head>
 <body>
 
@@ -1459,6 +1476,14 @@
     <div id="draft-recap" class="panel" style="display:none">
       <div class="panel-header">🏆 Draft Recap</div>
       <div id="draft-recap-body" class="panel-body"></div>
+<section class="hm-next" aria-label="What to do next" style="margin:0 16px 16px">
+  <p>Your class is in. Next stop: the trade market, to see what those picks can bring back.</p>
+  <a class="hm-next-main" href="https://hoopsmatic.com/trade-machine/">Take your roster to the Trade Machine</a>
+  <div class="hm-next-games" data-hm-next-games hidden>
+    <p>Or play a round of one of these:</p>
+    <ul></ul>
+  </div>
+</section>
     </div>
 
     <div class="toolbar">
@@ -1492,6 +1517,15 @@
       <div id="draft-board"></div>
     </div>
   </div>
+
+<section class="hm-next" aria-label="What to do next">
+  <p>Mocked the whole draft? Put the new roster on the trade market and see what is out there.</p>
+  <a class="hm-next-main" href="https://hoopsmatic.com/trade-machine/">Open the Trade Machine</a>
+  <div class="hm-next-games" data-hm-next-games hidden>
+    <p>Not in a trading mood? Try a game:</p>
+    <ul></ul>
+  </div>
+</section>
 
   <footer>
     Powered by <a href="https://hoopsmatic.com">HoopsMatic</a>
@@ -4461,5 +4495,25 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 </script>
 
+<script>
+function hmNextFill(){try{
+  var H=window.HMGames;if(!H||!H.list)return;
+  var g=H.list().filter(function(x){return x&&x.name&&/^https:\/\/hoopsmatic\.com\//.test(x.url||'');});
+  if(g.length<3)return;
+  var d=Math.floor(Date.now()/864e5),pick=[g[(d*3)%g.length],g[(d*3+1)%g.length],g[(d*3+2)%g.length]];
+  var boxes=document.querySelectorAll('[data-hm-next-games]');
+  for(var i=0;i<boxes.length;i++){
+    var ul=boxes[i].querySelector('ul');ul.textContent='';
+    for(var j=0;j<pick.length;j++){
+      var li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b');
+      a.href=pick[j].url;b.textContent=pick[j].name;a.appendChild(b);
+      if(pick[j].blurb){var s=document.createElement('span');s.textContent=pick[j].blurb;a.appendChild(s);}
+      li.appendChild(a);ul.appendChild(li);
+    }
+    boxes[i].hidden=false;
+  }
+}catch(e){}}
+</script>
+<script src="https://hoopsmatic.com/hoopsmatic-games.js" data-hm-cards="off" data-hm-more="off" onload="hmNextFill()" defer></script>
 </body>
 </html>
